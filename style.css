@@ -1,0 +1,218 @@
+body {
+  background-color: #0f0f0f;
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #141414;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e50914;
+}
+
+.nav-links {
+  list-style: none; /* يحوش نقط UL */
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  transition:all 0.3s;
+}
+
+.nav-links li a:hover {   /* تغير لون الكلمة*/
+  color: #e50914;
+}
+
+.navbar input {
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: none;
+  background: #222;
+  color: white;
+}
+
+/*  تقسم سكشنز  */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Movie Card */
+.movies-grid div {
+  background: #1c1c1c;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movies-grid div:hover { 
+  transform: scale(1.08);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+.movies-grid img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.movies-grid h3 {
+  padding: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Details Page */
+.details-container {
+  padding: 40px;
+}
+
+.details-container img {
+  border-radius: 10px;
+  margin-bottom: 20px;
+  width: 300px;
+}
+
+.details-container h1 {
+  margin-bottom: 15px;
+  margin-bottom: 40px;
+}
+
+.details-container p {
+  margin-bottom: 10px;
+  color: #ccc;
+}
+
+/* زرار احمر */
+.back-btn {
+  text-decoration: none;
+  color: white;
+  padding: 10px 15px;
+  background: #e50914;
+  border-radius: 8px;
+  margin: 20px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #b20710;
+}
+
+.cast-container {
+  display: flex;
+  gap: 30px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.actor {
+  width: 80px;
+  text-align: center;
+}
+
+.actor img {
+  width: 100%;
+}
+
+.actor p {
+  font-size: 12px;
+}
+
+/*  SLIDER SECTION*/
+
+.slider {
+  overflow: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+/* Container */
+#slider-container {
+  display: flex;
+  gap: 15px;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+  align-items: center;
+}
+
+/* Each slide */
+.slide {
+  min-width: 300px;
+  height: 170px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+.slide:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+/* Image inside slide */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Title overlay */
+.slide h3 {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 14px;
+  background: rgba(0,0,0,0.6);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Section title */
+.section-title {
+  padding: 0 20px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #search {
+    width: 150px;
+  }
+
+  .details-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
